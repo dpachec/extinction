@@ -923,7 +923,7 @@ toc
 
 clear, clc
 
-trltype = 1;
+trltype = 3;
 minTrN = 8; 
 tP = 21:28;  %21:28 PFC effect %19:31 PFC effec ACQvsEXT
 
@@ -1017,12 +1017,6 @@ scatter(rsa2TT1, rsa2TT4, 400, 'ko'); hold on;
 
 %scatter(rsa2TT1(1), rsa2TT4(1), 1400, '.'); hold on; 
 
-%pFit = polyfit(rsa2TT1, rsa2TT4, 1);
-%m = pFit(1); % slope
-%b = pFit(2); % intercept
-%line([min(rsa2TT1)-.03 max(rsa2TT1)+.03], [m*min(rsa2TT1)+b m*max(rsa2TT1)+b], 'color', 'r', linewidth=3);
-%title (['Rho: ' num2str(rho, 3) ' p: ' num2str(p, 3)]);
-
 pFit = polyfit(rsa2TT1, rsa2TT4, 1);
 xl = [min(rsa2TT1)-.03, max(rsa2TT1)+.03];
 line(xl, polyval(pFit, xl), 'Color', 'r', 'LineWidth', 3);
@@ -1033,8 +1027,8 @@ set(gca, xlim=[-.035 .05], ylim=[-.11 .11])
 %exportgraphics(gcf, 'myP.png', 'Resolution', 300);
 disp(['Rho: ' num2str(rho, 3) ' p: ' num2str(p, 3)]); 
 
-%exportgraphics(gcf, ['myP.svg'], 'ContentType','vector')
-exportgraphics(gcf, ['myP.png'])
+exportgraphics(gcf, ['myP.svg'], 'ContentType','vector')
+%exportgraphics(gcf, ['myP.png'])
 
 
 %% correlate ITEM STABILITY WITH with REINST in AMY AND TMP (across subjects)
@@ -1437,7 +1431,7 @@ p = 1 - ((nPerm-1) - (length (allAb)))  / nPerm
 %% EXTRACT STA LEVELS IN TMP or PFC CLUSTER and correlate with behavior
 clear, clc
 
-tyTR = 3; 
+tyTR = 2; 
 minTrN = 8;
 remOutliers = 1; 
 
@@ -1455,8 +1449,8 @@ sub2exc = [37];
 allRHO = zeros(50, 1); 
 nTR = nan(50, 1); 
 
-figure(); set (gcf, 'Position', [50 50 1800 1000])
-t = tiledlayout(5,10, 'TileSpacing','Compact');
+%figure(); set (gcf, 'Position', [50 50 1800 1000])
+%t = tiledlayout(5,10, 'TileSpacing','Compact');
 
 for subji = 1:50
 
@@ -1496,8 +1490,8 @@ for subji = 1:50
         
         rat2checkBefore{subji, :} = ratings2u; 
         if remOutliers
-            [B, tF1] = rmoutliers(trSTA, 'mean', ThresholdFactor=1.5); 
-            [B, tF2] = rmoutliers(ratings2u, 'mean', ThresholdFactor=1.5); 
+            [B, tF1] = rmoutliers(trSTA, 'mean', ThresholdFactor=2.5); 
+            [B, tF2] = rmoutliers(ratings2u, 'mean', ThresholdFactor=2.5); 
             %[B, tF1] = rmoutliers(trSTA, 'mean', ThresholdFactor=2); 
             %[B, tF2] = rmoutliers(ratings2u, 'mean', ThresholdFactor=2); 
             tF3 = tF1 | tF2; 
@@ -1529,19 +1523,19 @@ for subji = 1:50
     
     % % plot scatters 
     %title(['N out:  ' num2str(nOut(subji, :))  ' // N tr: ' num2str(nTr(subji, :))])
-    nexttile
-    if exist('ratings2u')
-        scatter(trSTA, ratings2u, 25, 'filled'); hold on; 
-        %scatter(trSTA, ratings2u, 45, 'ko', 'LineWidth', 1); hold on    
-        if allRatSame(subji) == 1 | nTr(subji) < minTrN | isnan(nTr(subji))
-            title(['S' num2str(subji) ': ' num2str(nOut(subji, :))  ' // ' num2str(nTr(subji, :))], 'Color','red');
-        else 
-            title(['S' num2str(subji) ': ' num2str(nOut(subji, :))  ' // ' num2str(nTr(subji, :))]);
-        end
-        set(gca, 'ylim', [0 5])
-    else 
-        title(['S' num2str(subji) ': ' 'NO ELECTRODES'], 'Color','red');
-    end
+    %nexttile
+    %if exist('ratings2u')
+        %scatter(trSTA, ratings2u, 25, 'filled'); hold on; 
+        % % % % %scatter(trSTA, ratings2u, 45, 'ko', 'LineWidth', 1); hold on    
+        %if allRatSame(subji) == 1 | nTr(subji) < minTrN | isnan(nTr(subji))
+            %title(['S' num2str(subji) ': ' num2str(nOut(subji, :))  ' // ' num2str(nTr(subji, :))], 'Color','red');
+        %else 
+            %title(['S' num2str(subji) ': ' num2str(nOut(subji, :))  ' // ' num2str(nTr(subji, :))]);
+        %end
+        %set(gca, 'ylim', [0 5])
+    %else 
+        %title(['S' num2str(subji) ': ' 'NO ELECTRODES'], 'Color','red');
+    %end
     
 end
 
@@ -1580,7 +1574,7 @@ disp (['t(' num2str(ts.df) ')= ' num2str(ts.tstat, 3) ';' ' p = ' num2str(p, 3)]
 %set(gca, fontsize=24)
 
 
-exportgraphics(gcf, 'myP.png', 'Resolution', 300);
+%exportgraphics(gcf, 'myP.png', 'Resolution', 300);
 %exportgraphics(gcf, ['myP.svg'], 'ContentType','vector')
 
 
