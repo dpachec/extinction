@@ -83,6 +83,7 @@ end
   exportgraphics(gcf, filename, 'Resolution',300)
   
 
+
 %% AVERAGE REPONSES across TRIALS IN EACH BLOCK 
 clear, clc
 paths = load_paths_EXT;
@@ -128,6 +129,11 @@ for subji=1:numel(allsubs)
         avg_response_type(subji,ty,:)=nanmean(responses(find(type_item==ty),:),1);
     end
 end
+
+
+%% 
+nanResponses(37) = nan; 
+mean(nanResponses, 'omitnan')
 
 
 %%
